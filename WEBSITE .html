@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pet Paradise</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #e6f7ff;
+            color: #333;
+        }
+
+        header {
+            background: url('https://images.unsplash.com/photo-1507149833265-60c372daea22?w=1600') no-repeat center/cover;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            background: rgba(0,0,0,0.4);
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin: 0;
+        }
+
+        .section {
+            padding: 40px 10%;
+        }
+
+        h2 { color: #444; margin-bottom: 20px; }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .card-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 280px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h3 { margin-top: 0; }
+
+        form {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        label { font-weight: 600; display:block; margin-top:8px; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #e68900;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #004d66;
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* small screens */
+        @media (max-width:640px) {
+            header { height: 240px; }
+            header h1 { font-size: 2rem; padding: 10px 20px; }
+            .section { padding: 28px 6%; }
+            .card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Pet Paradise</h1>
+</header>
+
+<!-- ABOUT SECTION -->
+<div class="section">
+    <h2>About Pet Paradise</h2>
+    <p style="font-size:18px; line-height:1.6; color:#333;">
+        Pet Paradise is a warm and welcoming space created for all animal lovers.
+        Here, we celebrate the happiness, love, and comfort that pets bring into our lives.
+        From loyal dogs and graceful cats to adorable little companions, pets make every day brighter.
+        Owning a pet teaches responsibility, builds emotional connections, and fills life with joyful moments.
+        At Pet Paradise, we aim to spread awareness about pet care, appreciation, and the beauty of bonding with animals.
+    </p>
+</div>
+
+<!-- IMAGE GALLERY -->
+<div class="section">
+    <h2>Beautiful Pet Gallery</h2>
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=800" alt="Dog - happy">
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=800" alt="Dog - portrait">
+        <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=800" alt="Cat - closeup">
+        <img src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?w=800" alt="Cat - relaxed">
+    </div>
+</div>
+
+<!-- PET INFO CARDS -->
+<div class="section">
+    <h2>Popular Pet Types</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Dogs</h3>
+            <p>Friendly, loyal, and active pets loved worldwide. Great companions for families and active people.</p>
+        </div>
+        <div class="card">
+            <h3>Cats</h3>
+            <p>Independent, elegant, and affectionate companions. Perfect for quieter homes and apartment living.</p>
+        </div>
+        <div class="card">
+            <h3>Birds</h3>
+            <p>Colorful, cheerful, and intelligent little friends — ideal for owners who enjoy interaction and song.</p>
+        </div>
+    </div>
+</div>
+
+<!-- REGISTRATION FORM -->
+<div class="section">
+    <h2>Register With Us</h2>
+    <form onsubmit="event.preventDefault(); alert('Thanks for registering! (This is a demo form.)');">
+        <label for="name">Your Name:</label>
+        <input id="name" type="text" placeholder="Enter your name" required>
+
+        <label for="email">Email:</label>
+        <input id="email" type="email" placeholder="Enter your email" required>
+
+        <label for="pet">Choose Your Favorite Pet:</label>
+        <select id="pet">
+            <option>Dog</option>
+            <option>Cat</option>
+            <option>Bird</option>
+        </select>
+
+        <label for="message">Message:</label>
+        <textarea id="message" rows="4" placeholder="Write something..."></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<!-- About Pets Section -->
+<section style="text-align:center; margin:40px auto; max-width:700px;">
+    <h2>About Pets</h2>
+    <p style="font-size:18px; line-height:1.6; color:#333;">
+        Pets bring joy, companionship, and unconditional love into our lives. Dogs are known for their loyalty
+        and playful nature, while cats are admired for their independence and affectionate behavior.
+        Caring for pets teaches responsibility and creates lifelong emotional bonds. At Pet Paradise,
+        we celebrate this special connection between humans and their furry friends.
+    </p>
+</section>
+
+<footer>
+    <p>© 2025 Pet Paradise | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
